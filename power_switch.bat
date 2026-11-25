@@ -14,7 +14,7 @@ echo Select an option:
 echo 1. Balanced
 echo 2. High Performance
 echo 3. Power Saver
-echo 4. Cool one for Gaming (Low CPU load & Temp)
+echo 4. Cool one for Gaming (Low CPU load and Temp)
 echo A. About
 echo E. Exit
 echo.
@@ -53,7 +53,6 @@ goto menu
 
 :cool
 powercfg /setactive 2634c55e-ad73-4daf-bcfa-055733a8a06f
-powercfg /attributes SUB_PROCESSOR PERFBOOSTMODE -ATTRIB_HIDE
 echo Switched to Cool one for Gaming power plan.
 pause
 goto menu

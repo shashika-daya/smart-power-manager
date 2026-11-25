@@ -19,6 +19,7 @@ Bypasses the multi-step navigation through Windows Settings and legacy Control P
   - `1`: Balanced (`SCHEME_BALANCED`)
   - `2`: High Performance (`SCHEME_MIN`)
   - `3`: Power Saver (`SCHEME_MAX`)
+  - `4`: 
 - **About Maintainer**: Select `A` to view maintainer details, university affiliation, and ASCII branding.
 - **Interactive Navigation**: Seamlessly loops between menu actions until you choose `E` to exit.
 
