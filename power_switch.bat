@@ -20,7 +20,7 @@ echo E. Exit
 echo.
 
 set "choice="
-set /p choice="Enter your choice (1, 2, 3, A, E): "
+set /p choice="Enter your choice (1, 2, 3, 4, A, E): "
 
 if /i "!choice!"=="1" goto balanced
 if /i "!choice!"=="2" goto high_performance
@@ -76,7 +76,7 @@ echo    Department of Computer Science and Engineering
 echo    University of Moratuwa
 echo.
 echo    Web:    https://dayarathna.com
-echo    GitHub: https://github.com/shashika-mora
+echo    GitHub: https://github.com/shashika-daya
 echo    Email:  shashikatheekshana67@gmail.com
 echo.
 echo =========================================

@@ -10,6 +10,7 @@ Originally created for personal daily use in Sri Lanka to address frequent power
 - **Power Cuts & Battery Conservation**: Instantly drops to **Power Saver** (`SCHEME_MAX`) to stretch laptop battery life and keep essential development work alive during load-shedding and power outages.
 - **Gaming & App Development**: Quickly unlocks maximum CPU/GPU clock states on **High Performance** (`SCHEME_MIN`) for gaming sessions, build compilations, and running intensive development environments.
 - **Everyday Productivity**: Resets smoothly to **Balanced** (`SCHEME_BALANCED`) for standard daily browsing and university coursework.
+- **Cool Gaming Sessions**: Switches to a custom **Cool one for Gaming** plan that caps CPU load to keep temperatures and fan noise down during long gaming sessions.
 
 Bypasses the multi-step navigation through Windows Settings and legacy Control Panel applets with an instant, keyboard-driven console menu.
 
@@ -19,7 +20,7 @@ Bypasses the multi-step navigation through Windows Settings and legacy Control P
   - `1`: Balanced (`SCHEME_BALANCED`)
   - `2`: High Performance (`SCHEME_MIN`)
   - `3`: Power Saver (`SCHEME_MAX`)
-  - `4`: 
+  - `4`: Cool one for Gaming – Low CPU load and temperature (custom plan, see [Setting Up the Custom Gaming Plan](#setting-up-the-custom-gaming-plan))
 - **About Maintainer**: Select `A` to view maintainer details, university affiliation, and ASCII branding.
 - **Interactive Navigation**: Seamlessly loops between menu actions until you choose `E` to exit.
 
@@ -27,10 +28,34 @@ Bypasses the multi-step navigation through Windows Settings and legacy Control P
 1. Download or clone this repository to your Windows machine.
 2. Double-click on `power_switch.bat` (or execute it in Command Prompt / Windows Terminal).
 3. Enter your choice:
-   - Type `1`, `2`, or `3` to switch power plans.
+   - Type `1`, `2`, `3`, or `4` to switch power plans.
    - Type `A` to view the About screen.
    - Type `E` to exit the application.
 4. The script will apply your selection, confirm the result, and return to the main menu.
+
+## Setting Up the Custom Gaming Plan
+Options `1`–`3` use built-in Windows schemes and work on any machine. Option `4` points to a **custom power plan** identified by a GUID that exists only on the machine where it was created, so you need to create your own and update the script:
+
+1. Create a copy of an existing plan:
+   ```cmd
+   powercfg /duplicatescheme SCHEME_BALANCED
+   ```
+   This prints the GUID of the new plan.
+2. Rename it (optional):
+   ```cmd
+   powercfg /changename <GUID> "Cool one for Gaming"
+   ```
+3. Limit the maximum processor state (e.g. 80%) to reduce CPU load and temperature:
+   ```cmd
+   powercfg /setacvalueindex <GUID> SUB_PROCESSOR PROCTHROTTLEMAX 80
+   powercfg /setdcvalueindex <GUID> SUB_PROCESSOR PROCTHROTTLEMAX 80
+   ```
+4. Open `power_switch.bat` and replace the GUID under the `:cool` label with your own:
+   ```bat
+   powercfg /setactive <GUID>
+   ```
+
+You can list all power plans and their GUIDs at any time with `powercfg /list`.
 
 ## Requirements
 - Windows Operating System (Windows 7, 8, 10, 11)
